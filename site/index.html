@@ -11,15 +11,39 @@
   <meta property="og:url" content="https://zeruic.me/" />
   <meta name="twitter:card" content="summary" />
 
-  <!-- Restore saved theme before paint (avoids a flash); expose the toggle. -->
+  <!-- Favicon: the pebble seal, 瑞 cut from the accent. .ico (16/32/48) is the fallback;
+       the 180px tile is for Safari's start page and iOS. data-themed names the Terminal file;
+       the theme script below swaps in its "-rust" twin while Rust is active. -->
+  <link rel="icon" href="favicon.ico" sizes="32x32" data-themed="favicon.ico" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" data-themed="favicon.svg" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" data-themed="apple-touch-icon.png" />
+
+  <!-- Theme before paint (avoids a flash). Default follows the OS (light → Rust, dark → Terminal)
+       and keeps following it live. The toggle saves an override; toggling back to the OS's
+       theme clears it, so the page follows the OS again. Favicons follow the theme. -->
   <script>
     (function () {
       var KEY = 'zc-theme', root = document.documentElement;
-      try { var t = localStorage.getItem(KEY); if (t) root.setAttribute('data-theme', t); } catch (e) {}
+      var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+      function saved() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+      function osTheme() { return mq && mq.matches ? 'rust' : 'terminal'; }
+      function apply(theme) {
+        root.setAttribute('data-theme', theme);
+        var links = document.querySelectorAll('link[data-themed]');
+        for (var i = 0; i < links.length; i++) {
+          var file = links[i].getAttribute('data-themed');
+          links[i].setAttribute('href', theme === 'rust' ? file.replace(/(\.\w+)$/, '-rust$1') : file);
+        }
+      }
+      apply(saved() || osTheme());
+      if (mq) {
+        var onOS = function () { if (!saved()) apply(osTheme()); };
+        if (mq.addEventListener) mq.addEventListener('change', onOS); else if (mq.addListener) mq.addListener(onOS);
+      }
       window.toggleTheme = function () {
         var next = root.getAttribute('data-theme') === 'rust' ? 'terminal' : 'rust';
-        root.setAttribute('data-theme', next);
-        try { localStorage.setItem(KEY, next); } catch (e) {}
+        apply(next);
+        try { if (next === osTheme()) localStorage.removeItem(KEY); else localStorage.setItem(KEY, next); } catch (e) {}
       };
     })();
   </script>

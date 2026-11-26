@@ -16,9 +16,9 @@ Source of truth for tokens: `site/styles.css` (`:root` block). This doc is the r
 
 ## 2. Color templates
 
-Two schemes only — **Terminal** (dark, default) and **Rust** (light). Set via `<html data-theme="…">`. Both share the same token structure: `--bg`, `--ink` (primary text), `--sub` (muted text/labels/hairline-ink, ~62% ink), `--line` (hairlines, ~18–22% ink), `--accent`. The light theme sets texture blend to `multiply`; Terminal uses `normal`.
+Two schemes only — **Terminal** (dark) and **Rust** (light). Set via `<html data-theme="…">`. The default follows the visitor's OS setting (dark → Terminal, light → Rust) and tracks it live; the toggle saves an override, and toggling back to the OS's scheme clears it. Without JS the page is Terminal. Both share the same token structure: `--bg`, `--ink` (primary text), `--sub` (muted text/labels/hairline-ink, ~62% ink), `--line` (hairlines, ~18–22% ink), `--accent`. The light theme sets texture blend to `multiply`; Terminal uses `normal`.
 
-- **Terminal** (default, dark) — bg `#1f211c`, ink `#cfc9b2`, accent `#b98b3e` (amber)
+- **Terminal** (dark; no-JS fallback) — bg `#1f211c`, ink `#cfc9b2`, accent `#b98b3e` (amber)
 - **Rust** (light) — bg `#ddd5c5`, ink `#413c33`, accent `#a4552f`
 
 **Accent usage:** one word / one element at a time (e.g. *intelligence* in the headline, link hover underline, the editorial rule). Never as a fill or for large areas.
@@ -71,7 +71,7 @@ Two schemes only — **Terminal** (dark, default) and **Rust** (light). Set via 
 ## 8. Working files
 
 - `site/index.html` + `site/styles.css` + `site/assets/` — the build (this is the whole site). Edit tokens in the `:root` block and content in the markup; avoid inline styles.
-- **JS is intentionally tiny**, inline in `index.html`: one `<head>` snippet restores the saved theme before paint and exposes `toggleTheme` (`zc-theme` in `localStorage`). No build step, no bundles.
+- **JS is intentionally tiny**, inline in `index.html`: one `<head>` snippet picks the theme before paint (saved override in `zc-theme` in `localStorage`, else the OS setting), swaps the favicons to match, and exposes `toggleTheme`. No build step, no bundles.
 - `Landing Page.dc.html` — **font-tuning component**: renders the real site (shares `site/styles.css`) and exposes one Tweak slider per text role (overall + name/question/body/project/paper/note/link/label/langname) wired to `--fs-scale` and the `--k-*` multipliers. It's a tuning sandbox — dial sizes, then copy the values into the `:root` defaults in `styles.css`. (Not deployed; the static `site/` is.)
 - Language glyphs come from the **devicon** webfont (CDN `<link>`); use the `-plain` (or `-original`) class so the glyph inherits `currentColor` and stays monochrome. Never hand-draw logos.
 - When in doubt, copy an existing element's structure rather than introducing new patterns.
@@ -82,4 +82,5 @@ Two schemes only — **Terminal** (dark, default) and **Rust** (light). Set via 
 - **List row + hairline** — languages and projects are hairline-separated rows (`border-top`/`border-bottom: var(--line)`), not boxed cards.
 - **Placeholder slot** — empty/unfilled content uses the 135° diagonal-hatch fill (`.paper__abstract`, portrait) with a mono caption, until real content lands.
 - **Signature mark** — `.meta__sig` carries the given name 泽瑞 as a quiet identity marker (no uppercase; CJK falls back gracefully).
+- **Favicon** — the *pebble seal*: 瑞 (Liu Jian Mao Cao, SIL OFL; stroke at 80% of the "bold cut") cut out of an irregular stone in the accent, like a 随形 leisure seal. Files: `favicon.svg`, `favicon.ico` (16/32/48) and `apple-touch-icon.png` (180, full-bleed, tilted −5°, worn ink + paper grain). The default names are Terminal (amber); each has a `-rust` twin (cinnabar on paper), and the theme script swaps the `<link data-themed>` hrefs so the icon always matches the page. It's the one place the accent is used as a fill. Don't use 泽 alone or a Latin initial as the mark.
 - **Text-size control** — fine-grained font sizing is a **Tweak** in `Landing Page.dc.html` (one slider per text role), not on-page UI; it drives `--fs-scale` / `--k-*`.
