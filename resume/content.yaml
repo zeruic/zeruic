@@ -44,7 +44,7 @@ education:
 publications:
   title: Publications & Research
   entries:
-    - org: "Search Pathology Diagnosis for Automated Discovery"
+    - org: "#link(\"https://neurips.cc/virtual/2026/loc/sydney/169811\")[Search Pathology Diagnosis for Automated Discovery]"
       authors: "*Co-first author*"
       venue: "*NeurIPS 2026* workshops: *Oral*, MetaAgents · *Poster*, Interpreting Agent Behavior (IAB) · #link(\"https://arxiv.org/abs/2612.05687\")[arXiv:2612.05687]"
       dates: Oct 2026
