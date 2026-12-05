@@ -28,7 +28,7 @@
     <!-- Search Pathology Diagnosis -->
     <tr>
         <td>
-            Search Pathology Diagnosis for Automated Discovery
+            <a href="https://arxiv.org/abs/2612.05687">Search Pathology Diagnosis for Automated Discovery</a>
             <br/><sub>Alistair Cheong* · Zerui Chen* (*equal contribution)</sub>
         </td>
         <td>
@@ -42,7 +42,7 @@
         </td>
         <td>
             NeurIPS 2026 workshops · Oct 2026
-            <br/><sub>Oral at MetaAgents · Poster at Interpreting Agent Behavior (IAB)</sub>
+            <br/><sub>Oral at <a href="https://neurips.cc/virtual/2026/loc/sydney/169811">MetaAgents</a> · Poster at Interpreting Agent Behavior (IAB)</sub>
         </td>
     </tr>
     <!-- Evolution Fine-Tuning -->
@@ -163,17 +163,20 @@
             <p> UIKit, SwiftUI, CoreData, Cydia Substrate </p>
         </td>
     </tr>
-    <!-- MML-Book -->
+    <!-- Astra -->
     <tr>
         <td>
-            <a href="https://github.com/zeruic/MML-Book">MML Book</a>
+            <a href="https://astra.zeruic.me">Astra</a>
         </td>
         <td>
-            Typesetting the full solutions to <a href="https://mml-book.github.io">Mathematics for Machine Learning</a>, implementing with basic NumPy ops the core linear algebra, regression and bayesian inference algorithms.
+            A <b>real-time black hole in the browser</b>, on a laptop or a phone. Every pixel is a photon traced backwards through
+            Kerr–Newman spacetime, past a lensed, glowing accretion disk and, if you let it, through the horizons into another universe.
+            An experiment in how close AI coding agents and everyday hardware can get to <i>Interstellar</i>-grade visuals.
+            <a href="https://github.com/zeruic/astra">Open source on GitHub</a>.
         </td>
         <td>
-            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" height="30px" alt="python"/>
-            <p> NumPy, SymPy, Matplotlib, LaTeX </p>
+            <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" height="30px" alt="typescript"/>
+            <p> WebGPU, WGSL </p>
         </td>
     </tr>
 </table>
