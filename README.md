@@ -29,7 +29,7 @@
     <tr>
         <td>
             <a href="https://arxiv.org/abs/2612.05687">Search Pathology Diagnosis for Automated Discovery</a>
-            <br/><sub>Alistair Cheong* · Zerui Chen* (*equal contribution)</sub>
+            <br/><sub>Alistair Cheong* · Zerui Chen* · Soham Raychaudhuri · Seungone Kim · Young-Jun Lee · Dongyeop Kang (*equal contribution)</sub>
         </td>
         <td>
             Automated discovery systems are usually compared on the score of their best artifact, which says little about the search that produced it.
